@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Latshin AI - Android Assistant & Web Admin Panel</title>
+    <meta name="description" content="Production conversational AI assistant ecosystem developed for the Latshin Academy of Technology, featuring an Android client with Arabic/English RTL support, Supabase backend with key failover, and Next.js admin console." />
+    <meta property="og:title" content="Latshin AI - Android Assistant & Web Admin Panel" />
+    <meta property="og:description" content="Production conversational AI assistant ecosystem developed for the Latshin Academy of Technology, featuring an Android client with Arabic/English RTL support, Supabase backend with key failover, and Next.js admin console." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      window.addEventListener('error', function (e) {
+        var msg = (e && e.message) || '';
+        var src = (e && e.filename) || '';
+        if (src.indexOf('embed.tawk.to') !== -1 && msg.indexOf("reading 'rsc'") !== -1) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return true;
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    // No floating bubble: support opens from Inbox → "Live support" and hides again when minimized.
+    Tawk_API.onLoad=function(){ try { Tawk_API.hideWidget(); } catch(e){} };
+    Tawk_API.onChatMinimized=function(){ try { Tawk_API.hideWidget(); } catch(e){} };
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6aa26bc61e12513447b7fd8c/1k257a2bm';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+  </body>
+</html>
+

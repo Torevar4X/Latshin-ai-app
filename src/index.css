@@ -1,0 +1,653 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    color: #0f172a;
+    background-color: #0b0f19;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  .dark body {
+    color: #f8fafc;
+    background-color: #07090e;
+  }
+
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-arabic {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  /* User sent messages font: modern, clean, highly readable */
+  .font-user-msg {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  /* AI response messages font: distinctive, elegant, editorial tech look */
+  .font-ai-msg {
+    font-family: 'Alexandria', 'Cairo', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Modern Glassmorphic Utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.25);
+}
+
+.glass-card-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.4), 0 0 20px 0 rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.glass-input {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-input:focus {
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-pill-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(79, 70, 229, 0.85));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+
+@layer components {
+  .glass-video-shell {
+    @apply rounded-2xl overflow-hidden backdrop-blur-2xl bg-slate-900/65 border border-white/15 shadow-[0_16px_42px_-8px_rgba(0,0,0,0.65),inset_0_1px_0_0_rgba(255,255,255,0.12)] transition-all duration-300;
+  }
+
+  .glass-video-shell:hover {
+    @apply border-white/25 shadow-[0_20px_48px_-8px_rgba(0,0,0,0.75),0_0_24px_rgba(56,189,248,0.12),inset_0_1px_0_0_rgba(255,255,255,0.18)];
+  }
+
+  .glass-video-header {
+    @apply px-3 py-2 bg-slate-950/60 backdrop-blur-xl border-b border-white/10 flex items-center justify-between gap-2;
+  }
+
+  .glass-video-stage {
+    @apply relative w-full bg-gradient-to-b from-slate-950/90 via-black/95 to-slate-950/90 flex items-center justify-center overflow-hidden;
+  }
+
+  .glass-video-controls {
+    @apply px-3 py-2 bg-slate-950/70 backdrop-blur-xl border-t border-white/10 flex items-center gap-2 text-slate-200;
+  }
+
+  .glass-video-btn {
+    @apply w-7 h-7 rounded-xl bg-white/[0.07] hover:bg-white/[0.16] active:scale-95 border border-white/12 hover:border-white/25 text-slate-100 flex items-center justify-center transition-all duration-150 cursor-pointer shrink-0;
+  }
+
+  .glass-video-btn-accent {
+    @apply w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-500/85 to-cyan-500/85 hover:from-emerald-400 hover:to-cyan-400 active:scale-95 border border-emerald-300/40 text-white shadow-[0_0_12px_rgba(16,185,129,0.35)] flex items-center justify-center transition-all duration-150 cursor-pointer shrink-0;
+  }
+
+  .glass-video-badge {
+    @apply px-2 py-0.5 rounded-lg bg-white/[0.07] border border-white/12 text-[9.5px] font-medium text-slate-100 backdrop-blur-md;
+  }
+
+  .glass-video-scrubber {
+    @apply w-full h-1.5 rounded-full appearance-none cursor-pointer bg-white/15 accent-emerald-400 focus:outline-none;
+  }
+
+  .glass-lightbox-backdrop {
+    @apply fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-2xl flex flex-col select-none;
+  }
+
+  .glass-lightbox-bar {
+    @apply bg-slate-900/65 backdrop-blur-2xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.55)];
+  }
+}
+
+.glass-video-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #34d399, #22d3ee);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.glass-video-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.glass-video-scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #34d399, #22d3ee);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  cursor: pointer;
+}
+
+video.glass-video-element::-webkit-media-controls,
+video.glass-video-element::-webkit-media-controls-enclosure,
+video.glass-video-element::-webkit-media-controls-panel {
+  display: none !important;
+}
+
+/* Ambient glow orbs */
+.ambient-glow-1 {
+  position: fixed;
+  top: -15%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-2 {
+  position: fixed;
+  bottom: 10%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.15) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-3 {
+  position: fixed;
+  top: 40%;
+  left: -10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom utilitarian scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Tab & Section Transitions */
+@keyframes tabFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tab-switch {
+  animation: tabFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* User Message Smooth Entry Animation */
+@keyframes messageUserSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    filter: blur(4px);
+  }
+  65% {
+    transform: translateY(-2px) scale(1.015);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-message-user {
+  animation: messageUserSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* AI Message Smooth Entry & Reveal Animation */
+@keyframes messageAiSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+    filter: blur(4px);
+  }
+  70% {
+    transform: translateY(-1px) scale(1.008);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-message-ai {
+  animation: messageAiSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Glowing Ambient Aura for AI Generating State */
+@keyframes aiPulseAura {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.05);
+    border-color: rgba(96, 165, 250, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(99, 102, 241, 0.4), 0 0 12px rgba(59, 130, 246, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.12);
+    border-color: rgba(147, 197, 253, 0.7);
+  }
+}
+
+.animate-ai-pulse {
+  animation: aiPulseAura 2s ease-in-out infinite;
+}
+
+/* Coordinated Bouncing Wave for Typing Indicator */
+@keyframes waveDotBounce {
+  0%, 80%, 100% {
+    transform: scale(0.65) translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1.25) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.animate-dot-1 {
+  animation: waveDotBounce 1.3s infinite ease-in-out;
+}
+.animate-dot-2 {
+  animation: waveDotBounce 1.3s infinite ease-in-out 0.2s;
+}
+.animate-dot-3 {
+  animation: waveDotBounce 1.3s infinite ease-in-out 0.4s;
+}
+
+/* Enforce Google-only sign-in / sign-up method when Clerk page or modal loads */
+.cl-signIn-root .cl-dividerRow,
+.cl-signIn-root .cl-form,
+.cl-signIn-root .cl-formContainer,
+.cl-signIn-root .cl-alternativeMethods,
+.cl-signIn-root .cl-footerAction,
+.cl-signIn-root .cl-socialButtonsBlockButton:not(.cl-socialButtonsBlockButton__google):not([data-provider="google"]),
+.cl-signIn-root .cl-socialButtonsIconButton:not(.cl-socialButtonsIconButton__google):not([data-provider="google"]),
+.cl-signUp-root .cl-dividerRow,
+.cl-signUp-root .cl-form,
+.cl-signUp-root .cl-formContainer,
+.cl-signUp-root .cl-alternativeMethods,
+.cl-signUp-root .cl-footerAction,
+.cl-signUp-root .cl-socialButtonsBlockButton:not(.cl-socialButtonsBlockButton__google):not([data-provider="google"]),
+.cl-signUp-root .cl-socialButtonsIconButton:not(.cl-socialButtonsIconButton__google):not([data-provider="google"]) {
+  display: none !important;
+}
+
+/* KaTeX Math Rendering inside RTL / LTR Glass Bubbles */
+.katex {
+  font-size: 1.04em !important;
+  color: #f8fafc;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.katex-display {
+  margin: 0 !important;
+  padding: 0.15rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+.katex-display > .katex {
+  font-size: 1.1em !important;
+}
+
+
+/* ==========================================================================
+   LATSHIN APP THEME — "calm & premium" (scoped to the mobile app: .lt-app)
+   Tailwind v4 colours are CSS variables, so remapping them here re-themes every
+   utility used inside the app (bg-cyan-500/20, text-slate-400, …) in one place.
+   ========================================================================== */
+.lt-app {
+  /* graphite neutrals */
+  --color-slate-50: #f6f6f7;
+  --color-slate-100: #ececee;
+  --color-slate-200: #d9dadd;
+  --color-slate-300: #b9bbc1;
+  --color-slate-400: #9295a0;
+  --color-slate-500: #6e717b;
+  --color-slate-600: #54575f;
+  --color-slate-700: #3e4047;
+  --color-slate-800: #27292e;
+  --color-slate-900: #191a1e;
+  --color-slate-950: #111215;
+
+  /* single brand accent (soft indigo) — replaces blue / cyan / indigo / sky / teal / violet / purple */
+  --lt-accent-50: #f1f3ff;
+  --lt-accent-100: #e4e8ff;
+  --lt-accent-200: #cbd2ff;
+  --lt-accent-300: #aab5ff;
+  --lt-accent-400: #8d99ff;
+  --lt-accent-500: #7280f7;
+  --lt-accent-600: #5d68e3;
+  --lt-accent-700: #4b54c2;
+  --lt-accent-800: #3d449c;
+  --lt-accent-900: #32377c;
+  --lt-accent-950: #1d2048;
+
+  --color-blue-50: var(--lt-accent-50);   --color-cyan-50: var(--lt-accent-50);   --color-indigo-50: var(--lt-accent-50);
+  --color-blue-100: var(--lt-accent-100); --color-cyan-100: var(--lt-accent-100); --color-indigo-100: var(--lt-accent-100);
+  --color-blue-200: var(--lt-accent-200); --color-cyan-200: var(--lt-accent-200); --color-indigo-200: var(--lt-accent-200);
+  --color-blue-300: var(--lt-accent-300); --color-cyan-300: var(--lt-accent-300); --color-indigo-300: var(--lt-accent-300);
+  --color-blue-400: var(--lt-accent-400); --color-cyan-400: var(--lt-accent-400); --color-indigo-400: var(--lt-accent-400);
+  --color-blue-500: var(--lt-accent-500); --color-cyan-500: var(--lt-accent-500); --color-indigo-500: var(--lt-accent-500);
+  --color-blue-600: var(--lt-accent-600); --color-cyan-600: var(--lt-accent-600); --color-indigo-600: var(--lt-accent-600);
+  --color-blue-700: var(--lt-accent-700); --color-cyan-700: var(--lt-accent-700); --color-indigo-700: var(--lt-accent-700);
+  --color-blue-800: var(--lt-accent-800); --color-cyan-800: var(--lt-accent-800); --color-indigo-800: var(--lt-accent-800);
+  --color-blue-900: var(--lt-accent-900); --color-cyan-900: var(--lt-accent-900); --color-indigo-900: var(--lt-accent-900);
+  --color-blue-950: var(--lt-accent-950); --color-cyan-950: var(--lt-accent-950); --color-indigo-950: var(--lt-accent-950);
+  --color-sky-300: var(--lt-accent-300);  --color-sky-400: var(--lt-accent-400);  --color-sky-500: var(--lt-accent-500);
+  --color-teal-300: var(--lt-accent-300); --color-teal-400: var(--lt-accent-400); --color-teal-500: var(--lt-accent-500); --color-teal-600: var(--lt-accent-600);
+  --color-violet-300: var(--lt-accent-300); --color-violet-400: var(--lt-accent-400); --color-violet-500: var(--lt-accent-500); --color-violet-600: var(--lt-accent-600);
+  --color-purple-300: var(--lt-accent-300); --color-purple-400: var(--lt-accent-400); --color-purple-500: var(--lt-accent-500); --color-purple-600: var(--lt-accent-600);
+  --color-fuchsia-400: var(--lt-accent-400); --color-fuchsia-500: var(--lt-accent-500);
+  --color-pink-400: var(--lt-accent-400); --color-pink-500: var(--lt-accent-500);
+
+  /* muted semantic colours */
+  --color-emerald-200: #c6ecd9;
+  --color-emerald-300: #97d8b9;
+  --color-emerald-400: #64c39b;
+  --color-emerald-500: #43a880;
+  --color-emerald-600: #348a69;
+  --color-amber-300: #f0d08c;
+  --color-amber-400: #e8bb5e;
+  --color-amber-500: #d9a23c;
+  --color-rose-300: #f3a7b2;
+  --color-rose-400: #ec7f8f;
+  --color-rose-500: #df5f72;
+
+  --lt-bg: #111215;
+  --lt-surface: #18191d;
+  --lt-surface-2: #1f2025;
+  --lt-border: rgba(255, 255, 255, 0.07);
+  --lt-border-strong: rgba(255, 255, 255, 0.12);
+  --lt-text: #ececee;
+  --lt-muted: #9295a0;
+
+  background: var(--lt-bg);
+  color: var(--lt-text);
+  font-family: 'IBM Plex Sans Arabic', 'Public Sans', system-ui, sans-serif;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
+}
+
+.lt-app .font-arabic,
+.lt-app.font-arabic,
+.lt-app .font-user-msg,
+.lt-app .font-ai-msg,
+.lt-app .font-display {
+  font-family: 'IBM Plex Sans Arabic', 'Public Sans', system-ui, sans-serif;
+}
+.lt-app .font-ai-msg {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* Flat, quiet surfaces instead of heavy glass */
+.lt-app .glass-panel,
+.lt-app .glass-card {
+  background: var(--lt-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--lt-border);
+  box-shadow: none;
+}
+.lt-app .glass-card-hover:hover {
+  background: var(--lt-surface-2);
+  border-color: var(--lt-border-strong);
+  box-shadow: none;
+  transform: none;
+}
+.lt-app .glass-input {
+  background: var(--lt-surface-2);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--lt-border);
+}
+.lt-app .glass-input:focus {
+  border-color: var(--lt-accent-500);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--lt-accent-500) 22%, transparent);
+}
+.lt-app .glass-pill {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: none;
+  border: 1px solid var(--lt-border);
+}
+.lt-app .glass-pill-active {
+  background: var(--lt-accent-600);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Remove neon glows / coloured drop-shadows and heavy blurs everywhere in the app */
+.lt-app [class*='shadow-[0_0'],
+.lt-app [class*='shadow-[0_4px'],
+.lt-app [class*='shadow-[0_8px'],
+.lt-app [class*='shadow-[0_10px'],
+.lt-app [class*='shadow-[0_12px'] {
+  box-shadow: none !important;
+}
+.lt-app [class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Modal scrims keep a soft blur so content behind them recedes */
+.lt-app .fixed[class*='bg-black'],
+.lt-app .absolute.inset-0[class*='bg-black'] {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+/* Gradients → solid accent (quieter) */
+.lt-app .bg-gradient-to-r,
+.lt-app .bg-gradient-to-br,
+.lt-app .bg-gradient-to-tr,
+.lt-app .bg-gradient-to-l {
+  --tw-gradient-via-stops: initial;
+}
+
+.lt-app ::selection {
+  background: color-mix(in oklab, var(--lt-accent-500) 40%, transparent);
+}
+
+/* Comfortable tap targets */
+.lt-app button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Thin, quiet scrollbars */
+.lt-app * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+/* Numbers & chips: use the UI font (tabular) instead of a "techy" monospace; keep mono for real code */
+.lt-app .font-mono {
+  font-family: 'IBM Plex Sans Arabic', 'Public Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.lt-app pre,
+.lt-app pre *,
+.lt-app code,
+.lt-app kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Mixed Arabic/English content: let each line pick its own direction */
+.lt-app p,
+.lt-app .truncate,
+.lt-app .line-clamp-1,
+.lt-app .line-clamp-2 {
+  unicode-bidi: plaintext;
+}
+
+/* Primary actions: one solid accent instead of multi-colour gradients */
+.lt-app button[class*='bg-gradient-to-']:not(.aspect-square) {
+  background-image: none;
+  background-color: var(--lt-accent-600);
+  color: #fff;
+  border-color: transparent;
+}
+.lt-app button[class*='bg-gradient-to-']:not(.aspect-square):hover {
+  background-color: var(--lt-accent-500);
+}
+.lt-app button[class*='bg-gradient-to-']:not(.aspect-square):disabled {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-slate-500);
+}
+
+/* ==========================================================================
+   Drawer / sheet motion + AI "thinking" indicator (mobile app)
+   ========================================================================== */
+@keyframes ltDrawerInLtr { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes ltDrawerInRtl { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ltFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ltPopIn { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes ltSheetUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.lt-drawer-in { animation: ltDrawerInLtr 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[dir='rtl'] .lt-drawer-in { animation-name: ltDrawerInRtl; }
+.lt-fade-in { animation: ltFadeIn 0.22s ease-out both; }
+.lt-pop-in { animation: ltPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lt-sheet-up { animation: ltSheetUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Orb: rotating accent ring around the assistant mark */
+@property --lt-orb-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes ltOrbSpin { to { --lt-orb-angle: 360deg; } }
+@keyframes ltOrbBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.88); } }
+.lt-orb {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(from var(--lt-orb-angle), transparent 0deg, var(--lt-accent-300) 90deg, var(--lt-accent-600) 200deg, transparent 300deg);
+  animation: ltOrbSpin 1.6s linear infinite;
+}
+.lt-orb > span {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lt-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lt-accent-300);
+}
+.lt-orb > span > svg { animation: ltOrbBreath 1.6s ease-in-out infinite; }
+.lt-orb.is-idle { animation: none; background: color-mix(in oklab, var(--lt-accent-500) 30%, transparent); }
+.lt-orb.is-idle > span > svg { animation: none; }
+
+/* Shimmering status text */
+@keyframes ltShimmerText { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.lt-shimmer-text {
+  background: linear-gradient(90deg, var(--color-slate-500) 0%, var(--color-slate-500) 35%, var(--color-slate-100) 50%, var(--color-slate-500) 65%, var(--color-slate-500) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ltShimmerText 2.2s linear infinite;
+}
+@keyframes ltStatusIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.lt-status-in { animation: ltStatusIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Skeleton lines that sweep while the answer is being prepared */
+@keyframes ltSkeletonSweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes ltSkeletonGrow { from { transform: scaleX(0.2); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+.lt-skeleton-line {
+  height: 9px;
+  border-radius: 9999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 30%, color-mix(in oklab, var(--lt-accent-400) 28%, transparent) 50%, rgba(255, 255, 255, 0.04) 70%, rgba(255, 255, 255, 0.04) 100%);
+  background-size: 250% 100%;
+  animation: ltSkeletonGrow 0.5s cubic-bezier(0.16, 1, 0.3, 1) both, ltSkeletonSweep 1.8s ease-in-out infinite;
+}
+[dir='rtl'] .lt-skeleton-line { transform-origin: right center; }
+
+/* Streaming caret */
+@keyframes ltCaretBlink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0.15; } }
+.lt-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin-inline-start: 3px;
+  border-radius: 2px;
+  vertical-align: -0.15em;
+  background: var(--lt-accent-400);
+  animation: ltCaretBlink 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-drawer-in, .lt-fade-in, .lt-pop-in, .lt-sheet-up, .lt-status-in,
+  .lt-orb, .lt-orb > span > svg, .lt-shimmer-text, .lt-skeleton-line, .lt-caret {
+    animation: none !important;
+  }
+  .lt-shimmer-text { color: var(--color-slate-400); background: none; }
+}

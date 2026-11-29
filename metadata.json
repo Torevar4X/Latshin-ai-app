@@ -1,0 +1,6 @@
+{
+  "name": "Latshin AI - Android Assistant & Web Admin Panel",
+  "description": "Production conversational AI assistant ecosystem developed for the Latshin Institute of Technology, featuring an Android client with Arabic/English RTL support, Supabase backend with key failover, and Next.js admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
